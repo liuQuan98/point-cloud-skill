@@ -1,0 +1,28 @@
+{
+  "name": "batch_invalid_prose_between",
+  "kind": "batch",
+  "description": "Prose between two action objects rejects the whole reply.",
+  "source": "action batches",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\"}}\nThen I will look from the front:\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"front\"}}",
+  "max_batch": 4,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "text",
+    "error_code": "PROSE_OUTSIDE_JSON"
+  }
+}

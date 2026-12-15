@@ -1,0 +1,13 @@
+# local design notes (own git repo, never pushed)
+devnotes/
+# pcs session folders and caches
+.pcs_runs/
+# test and tool output
+outputs/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# agent worktrees
+.claude/worktrees/

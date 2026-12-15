@@ -1,0 +1,43 @@
+{
+  "name": "batch_valid_final_last",
+  "kind": "batch",
+  "description": "A view then answer.final in one reply: it parses; the engine runs the view and does not run answer.final (FINAL_IN_BATCH).",
+  "source": "action batches",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"answer.final\",\"args\":{\"answer\":\"The table is left of the sofa.\",\"grounding\":[],\"confidence\":0.4,\"limitations\":\"not verified\"}}",
+  "max_batch": 4,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": true,
+    "envelopes": [
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "top"
+        }
+      },
+      {
+        "tool": "answer.final",
+        "args": {
+          "answer": "The table is left of the sofa.",
+          "grounding": [],
+          "confidence": 0.4,
+          "limitations": "not verified"
+        }
+      }
+    ]
+  }
+}

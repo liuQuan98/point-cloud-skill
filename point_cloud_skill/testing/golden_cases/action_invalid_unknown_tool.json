@@ -1,0 +1,27 @@
+{
+  "name": "action_invalid_unknown_tool",
+  "kind": "action",
+  "description": "Tool name not in the registry.",
+  "source": "tool reference",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"select.lasso\",\"args\":{\"render_id\":\"r:3\",\"polygon\":[[0,0],[10,0],[10,10]]}}",
+  "context": {
+    "track": "T0",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "resolve",
+    "error_code": "UNKNOWN_TOOL"
+  }
+}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "point-cloud-skill"
+version = "0.1.0"
+description = "The pcs command: a vision-capable agent works on a 3D point cloud through renders and pch/1 JSON actions"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Quan Liu" }]
+requires-python = ">=3.11"
+keywords = ["point cloud", "3D", "agent skill", "vision-language model", "ScanNet", "Open3D"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+# Tested versions are pinned in requirements.txt (open3d 0.18 has no wheels for Python 3.12+).
+dependencies = [
+    "numpy>=1.26,<2",
+    "scipy",
+    "open3d",
+    "pillow",
+    "plyfile",
+    "PyYAML",
+    "jsonschema>=4.17",
+    "filelock",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+pcs = "point_cloud_skill.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["point_cloud_skill*"]
+
+[tool.setuptools.package-data]
+"point_cloud_skill.data" = ["meta/*.txt"]
+"point_cloud_skill.questions" = ["fixes/*.json"]
+"point_cloud_skill.segment" = ["*.md"]
+"point_cloud_skill.testing" = ["golden_cases/*.json"]

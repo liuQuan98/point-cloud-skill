@@ -1,0 +1,33 @@
+{
+  "name": "action_invalid_stale_render",
+  "kind": "action",
+  "description": "Pick against r:6 (scene_rev 1) while the scene is at rev 2.",
+  "source": "render staleness; error codes",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"select.pick\",\"args\":{\"render_id\":\"r:6\",\"pixel\":[402,233]}}",
+  "context": {
+    "track": "T1",
+    "edit": true,
+    "scene_rev": 2,
+    "latest_observation": "o:7",
+    "renders": {
+      "r:6": {
+        "scene_rev": 1,
+        "marks": {}
+      },
+      "r:9": {
+        "scene_rev": 2,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [
+      "sel:1"
+    ],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "resolve",
+    "error_code": "STALE_RENDER"
+  }
+}

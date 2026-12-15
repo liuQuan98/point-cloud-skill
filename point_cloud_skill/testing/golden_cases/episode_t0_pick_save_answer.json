@@ -1,0 +1,114 @@
+{
+  "name": "episode_t0_pick_save_answer",
+  "kind": "episode",
+  "description": "Track T0 worked example for the prompt projection (section H when candidates are not enabled): pick a visible point, save it as an object hypothesis, answer within what was verified.",
+  "source": "prompt projection",
+  "steps": [
+    {
+      "observation_text": "OBS o:2  status ok  scene_rev 0  images: [1] r:2 clean 640x478  budget {requests_left:6}",
+      "action_raw": "{\"tool\":\"select.pick\",\"args\":{\"render_id\":\"r:2\",\"pixel\":[318,241],\"radius_px\":3}}",
+      "context": {
+        "track": "T0",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:2",
+        "renders": {
+          "r:2": {
+            "scene_rev": 0,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {},
+        "handles": [],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "select.pick",
+          "args": {
+            "render_id": "r:2",
+            "pixel": [
+              318,
+              241
+            ],
+            "radius_px": 3
+          }
+        }
+      }
+    },
+    {
+      "observation_text": "OBS o:3  status ok  created [\"prev:1\"]  result {\"preview\":\"prev:1\",\"pick_status\":\"exact\",\"xyz\":[1.42,0.88,0.47]} …",
+      "action_raw": "{\"tool\":\"select.save\",\"args\":{\"source\":\"prev:1\",\"name\":\"stool seat\"},\"memo\":\"one picked point on the seat; the stool's extent is unverified\"}",
+      "context": {
+        "track": "T0",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:3",
+        "renders": {
+          "r:2": {
+            "scene_rev": 0,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {},
+        "handles": [],
+        "previews": {
+          "prev:1": {
+            "scene_rev": 0,
+            "created_after_action": "a:3"
+          }
+        }
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "select.save",
+          "args": {
+            "source": "prev:1",
+            "name": "stool seat"
+          },
+          "memo": "one picked point on the seat; the stool's extent is unverified"
+        }
+      }
+    },
+    {
+      "observation_text": "OBS o:4  status ok  created [\"sel:1\"]  ledger {\"sel:1\":{\"name\":\"stool seat\",\"n_active\":1,\"valid\":true}} …",
+      "action_raw": "{\"tool\":\"answer.final\",\"args\":{\"answer\":\"The picked point lies on what appears to be a stool seat.\",\"grounding\":[{\"handle\":\"sel:1\",\"role\":\"target\"}],\"confidence\":0.5,\"limitations\":\"Grounded by a single picked point; the stool's full membership was not selected.\"}}",
+      "context": {
+        "track": "T0",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:4",
+        "renders": {
+          "r:2": {
+            "scene_rev": 0,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {},
+        "handles": [
+          "sel:1"
+        ],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "answer.final",
+          "args": {
+            "answer": "The picked point lies on what appears to be a stool seat.",
+            "grounding": [
+              {
+                "handle": "sel:1",
+                "role": "target"
+              }
+            ],
+            "confidence": 0.5,
+            "limitations": "Grounded by a single picked point; the stool's full membership was not selected."
+          }
+        }
+      }
+    }
+  ]
+}

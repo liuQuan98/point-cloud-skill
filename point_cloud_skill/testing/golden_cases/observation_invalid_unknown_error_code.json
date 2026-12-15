@@ -1,0 +1,89 @@
+{
+  "name": "observation_invalid_unknown_error_code",
+  "kind": "observation",
+  "description": "Error code outside the closed set.",
+  "source": "error codes",
+  "observation": {
+    "observation_id": "o:8",
+    "action_id": "a:8",
+    "run_status": "RUNNING",
+    "status": "error",
+    "scene_rev": 2,
+    "state_changed": false,
+    "result": {},
+    "created": [],
+    "warnings": [],
+    "error": {
+      "code": "FILE_NOT_FOUND",
+      "message": "r:6 shows scene_rev 1; current is 2",
+      "retryable": true,
+      "suggested_tools": [
+        "view.preset",
+        "view.set"
+      ]
+    },
+    "images": [],
+    "view_state": {
+      "camera": {
+        "projection": "perspective",
+        "eye": [
+          -1.5,
+          -1.5,
+          3.0
+        ],
+        "target": [
+          2.0,
+          1.5,
+          0.4
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "fov_v_deg": 60.0,
+        "ortho_height_m": null,
+        "width": 640,
+        "height": 478,
+        "near": 0.05,
+        "far": 200.0
+      },
+      "crop": null,
+      "cutaway": null,
+      "proposal_set": null
+    },
+    "ledger": {
+      "handles": {
+        "sel:1": {
+          "name": "chair A",
+          "n_active": 1840,
+          "n_total": 1840,
+          "bbox": {
+            "min": [
+              1.2,
+              0.4,
+              0.0
+            ],
+            "max": [
+              1.8,
+              1.0,
+              0.9
+            ]
+          },
+          "valid": true
+        }
+      },
+      "memos": []
+    },
+    "budget": {
+      "requests_left": 3,
+      "images_left": 4,
+      "must_finalize": false,
+      "warn": "LOW_BUDGET"
+    }
+  },
+  "expect": {
+    "ok": false,
+    "error_code": "INVALID_ENVELOPE"
+  }
+}

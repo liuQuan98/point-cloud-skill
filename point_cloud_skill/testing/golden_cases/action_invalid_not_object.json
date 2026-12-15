@@ -1,0 +1,27 @@
+{
+  "name": "action_invalid_not_object",
+  "kind": "action",
+  "description": "Valid JSON that is not an object.",
+  "source": "action envelope",
+  "raw": "[\"select.pick\",{\"render_id\":\"r:3\",\"pixel\":[318,241]}]",
+  "context": {
+    "track": "T0",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "envelope",
+    "error_code": "INVALID_ENVELOPE"
+  }
+}

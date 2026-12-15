@@ -1,0 +1,100 @@
+{
+  "name": "observation_valid_batch",
+  "kind": "observation",
+  "description": "One observation answering a batch of three: ok, error (stops the batch), not_run.",
+  "source": "action batches",
+  "observation": {
+    "observation_id": "o:4",
+    "action_id": "a:5",
+    "run_status": "RUNNING",
+    "status": "error",
+    "scene_rev": 0,
+    "state_changed": false,
+    "result": {},
+    "created": [],
+    "warnings": [],
+    "error": {
+      "code": "UNKNOWN_HANDLE",
+      "message": "unknown render r:9",
+      "retryable": true,
+      "suggested_tools": []
+    },
+    "images": [],
+    "view_state": {
+      "camera": {
+        "projection": "ortho",
+        "eye": [
+          2.0,
+          1.5,
+          9.0
+        ],
+        "target": [
+          2.0,
+          1.5,
+          0.4
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_v_deg": null,
+        "ortho_height_m": 4.2,
+        "width": 640,
+        "height": 478,
+        "near": 0.05,
+        "far": 200.0
+      },
+      "crop": null,
+      "cutaway": null,
+      "proposal_set": null
+    },
+    "ledger": {
+      "handles": {},
+      "memos": [
+        {
+          "text": "seed on red box",
+          "source": "o:1"
+        }
+      ]
+    },
+    "budget": {
+      "requests_left": 8,
+      "images_left": 11,
+      "must_finalize": false,
+      "warn": null
+    },
+    "batch": [
+      {
+        "action_id": "a:4",
+        "tool": "view.preset",
+        "status": "ok",
+        "result": {
+          "render_id": "r:4",
+          "preset": "front",
+          "projection": "perspective"
+        }
+      },
+      {
+        "action_id": "a:5",
+        "tool": "select.pick",
+        "status": "error",
+        "error": {
+          "code": "UNKNOWN_HANDLE",
+          "message": "unknown render r:9",
+          "retryable": true,
+          "suggested_tools": []
+        }
+      },
+      {
+        "action_id": "a:6",
+        "tool": "answer.final",
+        "status": "not_run",
+        "reason": "stopped after a:5 failed"
+      }
+    ]
+  },
+  "expect": {
+    "ok": true
+  }
+}

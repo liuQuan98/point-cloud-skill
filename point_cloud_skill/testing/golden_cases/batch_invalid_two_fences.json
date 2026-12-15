@@ -1,0 +1,28 @@
+{
+  "name": "batch_invalid_two_fences",
+  "kind": "batch",
+  "description": "Two fenced blocks: put every action in one fence (or none).",
+  "source": "action batches",
+  "raw": "```json\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\"}}\n```\n```json\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"front\"}}\n```",
+  "max_batch": 4,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "text",
+    "error_code": "MULTIPLE_ACTIONS"
+  }
+}

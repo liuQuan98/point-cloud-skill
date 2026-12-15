@@ -1,0 +1,28 @@
+{
+  "name": "batch_invalid_duplicate_keys",
+  "kind": "batch",
+  "description": "An object with a duplicate key inside a batch is invalid JSON.",
+  "source": "action batches",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"tool\":\"view.set\",\"args\":{\"preset\":\"front\"}}",
+  "max_batch": 4,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "text",
+    "error_code": "INVALID_JSON"
+  }
+}

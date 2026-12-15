@@ -1,0 +1,46 @@
+{
+  "name": "batch_valid_fenced_three",
+  "kind": "batch",
+  "description": "Three actions inside one enclosing ```json fence.",
+  "source": "action batches",
+  "raw": "```json\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"front\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"left\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"right\"}}\n```",
+  "max_batch": 4,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": true,
+    "envelopes": [
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "front"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "left"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "right"
+        }
+      }
+    ]
+  }
+}

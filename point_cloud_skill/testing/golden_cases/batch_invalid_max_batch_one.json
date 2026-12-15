@@ -1,0 +1,28 @@
+{
+  "name": "batch_invalid_max_batch_one",
+  "kind": "batch",
+  "description": "With max_batch 1 two objects are rejected as before (MULTIPLE_ACTIONS).",
+  "source": "action batches",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"front\"}}",
+  "max_batch": 1,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "text",
+    "error_code": "MULTIPLE_ACTIONS"
+  }
+}

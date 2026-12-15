@@ -1,0 +1,27 @@
+{
+  "name": "action_invalid_unknown_arg_field",
+  "kind": "action",
+  "description": "Unknown field `button` in args is rejected.",
+  "source": "action envelope",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"select.pick\",\"args\":{\"render_id\":\"r:3\",\"pixel\":[318,241],\"button\":\"left\"}}",
+  "context": {
+    "track": "T0",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "args",
+    "error_code": "INVALID_ARGS"
+  }
+}

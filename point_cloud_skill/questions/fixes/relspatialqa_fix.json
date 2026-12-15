@@ -1,0 +1,148 @@
+{
+ "_doc": "Corrections to ScanReQA's Rel_SpatialQA.json, applied when the questions are read (point_cloud_skill.questions.readers.apply_relspatialqa_fix); the upstream file stays unmodified. 'replace' substitutes the listed fields (question and/or answers) of an item; 'drop' removes an item. 'original' holds the upstream values, which the loader checks before applying anything, and 'upstream_sha256' is the sha256 of the upstream file the corrections were made against.",
+ "upstream_file": "Rel_SpatialQA.json",
+ "upstream_sha256": "c0669222075cf6e2cce426c03d6019e23566e122b151c3c33938f4b31206bedb",
+ "replace": {
+  "val-scene0050-11-1": {
+   "original": {
+    "question": "What is to the right of the shelf the shelf?",
+    "answers": [
+     "the dark grey breaker box"
+    ]
+   },
+   "question": "What is to the right of the shelf?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0050-11-3": {
+   "original": {
+    "question": "Where is the dark grey breaker box, up against the wall to the left of the shelf or to the right of the shelf the shelf?",
+    "answers": [
+     "to the right of the shelf the shelf"
+    ]
+   },
+   "question": "Where is the dark grey breaker box, up against the wall to the left of the shelf or to the right of the shelf?",
+   "answers": [
+    "to the right of the shelf"
+   ],
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0077-60-1": {
+   "original": {
+    "question": "What is under the copier the copier?",
+    "answers": [
+     "the wood floor"
+    ]
+   },
+   "question": "What is under the copier?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0316-16-1": {
+   "original": {
+    "question": "What is in front of the metal water fountain the metal water fountain?",
+    "answers": [
+     "the left wall"
+    ]
+   },
+   "question": "What is in front of the metal water fountain?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0406-49-1": {
+   "original": {
+    "question": "What is under the white towel the white towel?",
+    "answers": [
+     "the toilet"
+    ]
+   },
+   "question": "What is under the white towel?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0406-49-3": {
+   "original": {
+    "question": "Where is the toilet, over the back of the white towel or under the white towel?",
+    "answers": [
+     "under the white towel the white towel"
+    ]
+   },
+   "answers": [
+    "under the white towel"
+   ],
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0414-29-1": {
+   "original": {
+    "question": "What is behind the chair closest to the wall the chair closest to the wall?",
+    "answers": [
+     "a table"
+    ]
+   },
+   "question": "What is behind the chair closest to the wall?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0414-59-1": {
+   "original": {
+    "question": "What is in front of the grey chair the grey chair?",
+    "answers": [
+     "a table"
+    ]
+   },
+   "question": "What is in front of the grey chair?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0426-58-3": {
+   "original": {
+    "question": "Where is the chair, on the seat of the boxes or under the boxes the boxes?",
+    "answers": [
+     "under the boxes the boxes"
+    ]
+   },
+   "question": "Where is the chair, on the seat of the boxes or under the boxes?",
+   "answers": [
+    "under the boxes"
+   ],
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0435-86-1": {
+   "original": {
+    "question": "What is above the black trash can the black trash can?",
+    "answers": [
+     "the desk"
+    ]
+   },
+   "question": "What is above the black trash can?",
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  },
+  "val-scene0435-86-3": {
+   "original": {
+    "question": "Where is the desk, under the left side of the black trash can or above the black trash can the black trash can?",
+    "answers": [
+     "above the black trash can the black trash can"
+    ]
+   },
+   "question": "Where is the desk, under the left side of the black trash can or above the black trash can?",
+   "answers": [
+    "above the black trash can"
+   ],
+   "reason": "The upstream template appended the object to a reversed relation that already ends with it, so the noun phrase appears twice; the duplicate is removed."
+  }
+ },
+ "drop": {
+  "val-scene0427-4-0": {
+   "original": {
+    "question": "What is is an office chair the office chair?",
+    "answers": [
+     "the first chair from the right"
+    ]
+   },
+   "reason": "The triplet is not a spatial relation and the generated question is malformed; the item is removed together with the other item of its group."
+  },
+  "val-scene0427-4-1": {
+   "original": {
+    "question": "What is is the first chair from the right the first chair from the right?",
+    "answers": [
+     "the office chair"
+    ]
+   },
+   "reason": "The triplet is not a spatial relation and the generated question is malformed; the item is removed together with the other item of its group."
+  }
+ }
+}

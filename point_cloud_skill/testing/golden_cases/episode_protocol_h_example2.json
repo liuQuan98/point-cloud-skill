@@ -1,0 +1,73 @@
+{
+  "name": "episode_protocol_h_example2",
+  "kind": "episode",
+  "description": "Prompt worked example 2: a stale pick is rejected with STALE_RENDER; the recovery re-renders.",
+  "source": "prompt worked example 2",
+  "steps": [
+    {
+      "observation_text": "OBS o:7  status ok  scene_rev 2  result {\"moved\":\"sel:1\",\"affected_selections\":[\"sel:1\"]}  images: [1] r:9 after …",
+      "action_raw": "{\"tool\":\"select.pick\",\"args\":{\"render_id\":\"r:6\",\"pixel\":[402,233]}}",
+      "context": {
+        "track": "T1",
+        "edit": true,
+        "scene_rev": 2,
+        "latest_observation": "o:7",
+        "renders": {
+          "r:6": {
+            "scene_rev": 1,
+            "marks": {}
+          },
+          "r:9": {
+            "scene_rev": 2,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {},
+        "handles": [
+          "sel:1"
+        ],
+        "previews": {}
+      },
+      "expect": {
+        "ok": false,
+        "stage": "resolve",
+        "error_code": "STALE_RENDER"
+      }
+    },
+    {
+      "observation_text": "OBS o:8  status error  state_changed false  scene_rev 2  error {\"code\":\"STALE_RENDER\",\"message\":\"r:6 shows scene_rev 1; current is 2\",\"retryable\":true,\"suggested_tools\":[\"view.preset\",\"view.set\"]}",
+      "action_raw": "{\"tool\":\"view.preset\",\"args\":{\"preset\":\"top\",\"projection\":\"ortho\"}}",
+      "context": {
+        "track": "T1",
+        "edit": true,
+        "scene_rev": 2,
+        "latest_observation": "o:8",
+        "renders": {
+          "r:6": {
+            "scene_rev": 1,
+            "marks": {}
+          },
+          "r:9": {
+            "scene_rev": 2,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {},
+        "handles": [
+          "sel:1"
+        ],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "view.preset",
+          "args": {
+            "preset": "top",
+            "projection": "ortho"
+          }
+        }
+      }
+    }
+  ]
+}

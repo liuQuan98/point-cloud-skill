@@ -1,0 +1,73 @@
+{
+  "name": "observation_valid_pick",
+  "kind": "observation",
+  "description": "Observation after a successful pick (no images).",
+  "source": "observation format",
+  "observation": {
+    "observation_id": "o:2",
+    "action_id": "a:2",
+    "run_status": "RUNNING",
+    "status": "ok",
+    "scene_rev": 0,
+    "state_changed": false,
+    "result": {
+      "preview": "prev:1",
+      "pick_status": "exact",
+      "n_total": 1,
+      "n_active": 1
+    },
+    "created": [
+      "prev:1"
+    ],
+    "warnings": [],
+    "error": null,
+    "images": [],
+    "view_state": {
+      "camera": {
+        "projection": "ortho",
+        "eye": [
+          2.0,
+          1.5,
+          9.0
+        ],
+        "target": [
+          2.0,
+          1.5,
+          0.4
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_v_deg": null,
+        "ortho_height_m": 4.2,
+        "width": 640,
+        "height": 478,
+        "near": 0.05,
+        "far": 200.0
+      },
+      "crop": null,
+      "cutaway": null,
+      "proposal_set": null
+    },
+    "ledger": {
+      "handles": {},
+      "memos": [
+        {
+          "text": "seed on red box",
+          "source": "o:1"
+        }
+      ]
+    },
+    "budget": {
+      "requests_left": 8,
+      "images_left": 11,
+      "must_finalize": false,
+      "warn": null
+    }
+  },
+  "expect": {
+    "ok": true
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "name": "episode_protocol_h_example1",
+  "kind": "episode",
+  "description": "Prompt worked example 1: inspect, save, grounded answer within what was verified. Context assumes select.save does not change scene_rev.",
+  "source": "prompt worked example 1",
+  "steps": [
+    {
+      "observation_text": "OBS o:3  status ok  scene_rev 0  images: [1] r:4 marked 640x478, marks {\"1\":\"ps:1/c:1\",…,\"6\":\"ps:1/c:6\"}  budget {requests_left:6}",
+      "action_raw": "{\"tool\":\"candidate.inspect\",\"args\":{\"render_id\":\"r:4\",\"marks\":[2,5],\"mode\":\"context\"}}",
+      "context": {
+        "track": "T1",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:3",
+        "renders": {
+          "r:4": {
+            "scene_rev": 0,
+            "marks": {
+              "1": "ps:1/c:1",
+              "2": "ps:1/c:2",
+              "3": "ps:1/c:3",
+              "4": "ps:1/c:4",
+              "5": "ps:1/c:5",
+              "6": "ps:1/c:6"
+            }
+          }
+        },
+        "proposal_sets": {
+          "ps:1": {
+            "scene_rev": 0
+          }
+        },
+        "handles": [],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "candidate.inspect",
+          "args": {
+            "render_id": "r:4",
+            "marks": [
+              2,
+              5
+            ],
+            "mode": "context"
+          }
+        }
+      }
+    },
+    {
+      "observation_text": "OBS o:4  status ok  result {\"ps:1/c:2\":{\"n\":2210,\"size_m\":[0.61,0.58,0.93],\"visible_fraction\":0.62},\"ps:1/c:5\":{\"n\":410,\"size_m\":[0.12,0.10,0.45]}}  images: [1] r:5 highlight …",
+      "action_raw": "{\"tool\":\"select.save\",\"args\":{\"source\":\"ps:1/c:2\",\"name\":\"stool\"},\"memo\":\"c:5 looks like a lamp base, not part of the stool\"}",
+      "context": {
+        "track": "T1",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:4",
+        "renders": {
+          "r:4": {
+            "scene_rev": 0,
+            "marks": {
+              "1": "ps:1/c:1",
+              "2": "ps:1/c:2",
+              "3": "ps:1/c:3",
+              "4": "ps:1/c:4",
+              "5": "ps:1/c:5",
+              "6": "ps:1/c:6"
+            }
+          },
+          "r:5": {
+            "scene_rev": 0,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {
+          "ps:1": {
+            "scene_rev": 0
+          }
+        },
+        "handles": [],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "select.save",
+          "args": {
+            "source": "ps:1/c:2",
+            "name": "stool"
+          },
+          "memo": "c:5 looks like a lamp base, not part of the stool"
+        }
+      }
+    },
+    {
+      "observation_text": "OBS o:5  status ok  created [\"sel:1\"]  ledger {\"sel:1\":{\"name\":\"stool\",\"n_active\":2210,\"valid\":true}} …",
+      "action_raw": "{\"tool\":\"answer.final\",\"args\":{\"answer\":\"The selected candidate appears to be a stool.\",\"grounding\":[{\"handle\":\"sel:1\",\"role\":\"target\"}],\"confidence\":0.7,\"limitations\":\"The selection's completeness is unverified (62% visible); this does not establish a room-wide stool count.\"}}",
+      "context": {
+        "track": "T1",
+        "edit": false,
+        "scene_rev": 0,
+        "latest_observation": "o:5",
+        "renders": {
+          "r:4": {
+            "scene_rev": 0,
+            "marks": {
+              "1": "ps:1/c:1",
+              "2": "ps:1/c:2",
+              "3": "ps:1/c:3",
+              "4": "ps:1/c:4",
+              "5": "ps:1/c:5",
+              "6": "ps:1/c:6"
+            }
+          },
+          "r:5": {
+            "scene_rev": 0,
+            "marks": {}
+          }
+        },
+        "proposal_sets": {
+          "ps:1": {
+            "scene_rev": 0
+          }
+        },
+        "handles": [
+          "sel:1"
+        ],
+        "previews": {}
+      },
+      "expect": {
+        "ok": true,
+        "envelope": {
+          "tool": "answer.final",
+          "args": {
+            "answer": "The selected candidate appears to be a stool.",
+            "grounding": [
+              {
+                "handle": "sel:1",
+                "role": "target"
+              }
+            ],
+            "confidence": 0.7,
+            "limitations": "The selection's completeness is unverified (62% visible); this does not establish a room-wide stool count."
+          }
+        }
+      }
+    }
+  ]
+}

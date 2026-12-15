@@ -1,0 +1,27 @@
+{
+  "name": "action_invalid_prose_after_fence",
+  "kind": "action",
+  "description": "Prose after a fenced JSON object.",
+  "source": "action envelope",
+  "raw": "```json\n{\"protocol\":\"pch/1\",\"tool\":\"select.pick\",\"args\":{\"render_id\":\"r:3\",\"pixel\":[318,241]}}\n```\nThis should select the chair.",
+  "context": {
+    "track": "T0",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "text",
+    "error_code": "PROSE_OUTSIDE_JSON"
+  }
+}

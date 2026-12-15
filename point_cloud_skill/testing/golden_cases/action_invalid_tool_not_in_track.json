@@ -1,0 +1,27 @@
+{
+  "name": "action_invalid_tool_not_in_track",
+  "kind": "action",
+  "description": "candidate.propose is T1; the run is T0.",
+  "source": "tool tracks",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"candidate.propose\",\"args\":{\"scale\":\"fine\"}}",
+  "context": {
+    "track": "T0",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": false,
+    "stage": "resolve",
+    "error_code": "TOOL_NOT_IN_TRACK"
+  }
+}

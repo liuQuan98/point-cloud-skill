@@ -1,0 +1,137 @@
+{
+  "name": "observation_valid_initial",
+  "kind": "observation",
+  "description": "Initial observation o:0 with a scene card.",
+  "source": "observation format",
+  "observation": {
+    "observation_id": "o:0",
+    "action_id": null,
+    "run_status": "RUNNING",
+    "status": "ok",
+    "scene_rev": 0,
+    "state_changed": false,
+    "result": {},
+    "created": [],
+    "warnings": [],
+    "error": null,
+    "images": [
+      {
+        "index": 1,
+        "render_id": "r:1",
+        "variant": "clean",
+        "width": 640,
+        "height": 478,
+        "scene_rev": 0,
+        "projection": "ortho",
+        "camera": {
+          "projection": "ortho",
+          "eye": [
+            2.0,
+            1.5,
+            9.0
+          ],
+          "target": [
+            2.0,
+            1.5,
+            0.4
+          ],
+          "up": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "fov_v_deg": null,
+          "ortho_height_m": 4.2,
+          "width": 640,
+          "height": 478,
+          "near": 0.05,
+          "far": 200.0
+        },
+        "marks": {}
+      }
+    ],
+    "view_state": {
+      "camera": {
+        "projection": "ortho",
+        "eye": [
+          2.0,
+          1.5,
+          9.0
+        ],
+        "target": [
+          2.0,
+          1.5,
+          0.4
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fov_v_deg": null,
+        "ortho_height_m": 4.2,
+        "width": 640,
+        "height": 478,
+        "near": 0.05,
+        "far": 200.0
+      },
+      "crop": null,
+      "cutaway": null,
+      "proposal_set": null
+    },
+    "ledger": {
+      "handles": {},
+      "memos": []
+    },
+    "budget": {
+      "requests_left": 10,
+      "images_left": null,
+      "must_finalize": false,
+      "warn": null
+    },
+    "scene_card": {
+      "scene_id": "fake:boxes3",
+      "adapter": "fake",
+      "units": "m",
+      "up": "+Z",
+      "extent": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          4.0,
+          3.0,
+          0.8
+        ]
+      },
+      "n_points": 1000,
+      "frames": [
+        "world",
+        "camera:r:n",
+        "ego"
+      ],
+      "track": "T1",
+      "edit": false,
+      "tools_enabled": [
+        "view.preset",
+        "select.pick",
+        "answer.final"
+      ],
+      "image_policy": {
+        "size": [
+          640,
+          478
+        ]
+      },
+      "budget": {
+        "requests": 10,
+        "images": 12
+      }
+    }
+  },
+  "expect": {
+    "ok": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "batch_valid_five",
+  "kind": "batch",
+  "description": "Five actions in one reply: there is no batch-size limit, all five parse.",
+  "source": "action batches",
+  "raw": "{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"front\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"left\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"right\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"back\"}}\n{\"protocol\":\"pch/1\",\"tool\":\"view.preset\",\"args\":{\"preset\":\"oblique\"}}",
+  "max_batch": null,
+  "context": {
+    "track": "T1",
+    "edit": false,
+    "scene_rev": 0,
+    "latest_observation": "o:3",
+    "renders": {
+      "r:3": {
+        "scene_rev": 0,
+        "marks": {}
+      }
+    },
+    "proposal_sets": {},
+    "handles": [],
+    "previews": {}
+  },
+  "expect": {
+    "ok": true,
+    "envelopes": [
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "front"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "left"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "right"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "back"
+        }
+      },
+      {
+        "tool": "view.preset",
+        "args": {
+          "preset": "oblique"
+        }
+      }
+    ]
+  }
+}

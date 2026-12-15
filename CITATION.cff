@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "point-cloud-skill: an agent skill for working on 3D point clouds"
+abstract: >-
+  An Agent Skills folder and a command-line tool that let a vision-capable coding agent work on a 3D point cloud
+  through rendered views and validated JSON actions, and answer with the exact points it means.
+authors:
+  - family-names: Liu
+    given-names: Quan
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/liuQuan98/point-cloud-skill"
+keywords:
+  - point cloud
+  - agent skill
+  - vision-language model
+  - 3D grounding
+  - 3D question answering
+  - ScanNet
